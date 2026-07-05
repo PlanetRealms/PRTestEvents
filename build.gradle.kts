@@ -9,7 +9,6 @@ plugins {
 
 subprojects {
     group = rootProject.group
-    version = "0.1-SNAPSHOT"
 
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
