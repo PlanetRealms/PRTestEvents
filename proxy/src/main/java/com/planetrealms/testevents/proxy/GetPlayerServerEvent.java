@@ -11,6 +11,7 @@ import java.lang.reflect.Type;
 @RequiredArgsConstructor
 public class GetPlayerServerEvent implements RPCEvent<String> {
     private final @NotNull String originServerId;
+    private final @NotNull String playerName;
 
     @Override
     public @NotNull Type getResponseType() {
