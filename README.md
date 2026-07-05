@@ -5,7 +5,7 @@ PRTestEvents is a small multi-project Gradle setup for testing and publishing ev
 The project contains event definitions for the **backend** and **proxy** sides. These events are intended to be consumed by `TestOrchestration`, which will implement the actual probing flow around them.
 
 The general idea is:
-- `TestOrchestration` emits or uses these test events.
+- `TestOrchestration` project posts these test events.
 - The backend and proxy implementations react to those events.
 - The plugins then return responses to the probing logic, so the orchestration layer can verify that the expected behavior happened.
 
