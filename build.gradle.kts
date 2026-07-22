@@ -4,7 +4,7 @@ import org.gradle.api.publish.maven.MavenPublication
 group = "com.planetrealms"
 
 plugins {
-    id("io.freefair.lombok") version "8.14" apply false
+    id("io.freefair.lombok") version "9.5.0" apply false
 }
 
 subprojects {
@@ -20,7 +20,7 @@ subprojects {
     }
 
     dependencies {
-        add("implementation", "org.jetbrains:annotations:26.0.2")
+        add("implementation", "org.jetbrains:annotations:26.1.0")
         add("api", "com.planetrealms:PREvents:0.1-SNAPSHOT")
     }
 
