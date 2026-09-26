@@ -1,9 +1,11 @@
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.jvm.tasks.Jar
 
 group = "com.planetrealms"
 
 plugins {
+    base
     id("io.freefair.lombok") version "9.5.0" apply false
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
@@ -14,7 +16,6 @@ subprojects {
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
     apply(plugin = "io.freefair.lombok")
-    //apply(plugin = "com.gradleup.shadow")
 
     repositories {
         mavenCentral()
@@ -27,21 +28,33 @@ subprojects {
         add("api", "com.planetrealms:PRProtocol-all:0.1-SNAPSHOT")
     }
 
-    // Configure shadow JAR
-//    tasks.withType<ShadowJar>().configureEach {
-//        archiveClassifier.set("")
-//
-//        // Merge service files to avoid duplicates
-//        mergeServiceFiles()
-//    }
-
-    // Publish only the shadow jar as the artifact
     configure<PublishingExtension> {
         publications {
             create<MavenPublication>("mavenJava") {
-                artifactId = "PRTestEvents-${project.name}"
+                artifactId = "${rootProject.name}-${project.name}"
                 from(components["java"])
             }
         }
     }
+
+    tasks.withType<Jar>().configureEach {
+        archiveBaseName.set("${rootProject.name}-${project.name}")
+    }
+}
+
+tasks.register<Copy>("collectJars") {
+    dependsOn(subprojects.map { it.tasks.named("jar") })
+
+    from(subprojects.map {
+        it.tasks.named<Jar>("jar").flatMap { jar ->
+            jar.archiveFile
+        }
+    })
+
+    into(layout.buildDirectory.dir("output"))
+}
+
+tasks.named("build") {
+    dependsOn(subprojects.map { it.tasks.named("build") })
+    finalizedBy("collectJars")
 }
