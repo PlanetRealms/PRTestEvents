@@ -6,6 +6,7 @@ group = "com.planetrealms"
 
 plugins {
     base
+    id("com.planetrealms.java-conventions") version "1.0.0" apply false
     id("io.freefair.lombok") version "9.5.0" apply false
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
@@ -13,6 +14,7 @@ plugins {
 subprojects {
     group = rootProject.group
 
+    apply(plugin = "com.planetrealms.java-conventions")
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
     apply(plugin = "io.freefair.lombok")
