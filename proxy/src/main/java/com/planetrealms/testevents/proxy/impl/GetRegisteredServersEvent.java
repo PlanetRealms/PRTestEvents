@@ -1,5 +1,6 @@
 package com.planetrealms.testevents.proxy.impl;
 
+import com.google.common.reflect.TypeToken;
 import com.planetrealms.event.impl.rabbitmq.rpc.RPCEvent;
 import com.planetrealms.protocol.server.ProtocolServerType;
 import lombok.Getter;
@@ -19,6 +20,6 @@ public class GetRegisteredServersEvent implements RPCEvent<Set<String>> {
 
     @Override
     public @NotNull Type getResponseType() {
-        return Set.class;
+        return new TypeToken<Set<String>>() {}.getType();
     }
 }
