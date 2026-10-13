@@ -6,7 +6,7 @@ group = "com.planetrealms"
 
 plugins {
     base
-    id("com.planetrealms.java-conventions") version "1.2.1" apply false
+    id("com.planetrealms.java-conventions") version "1.2.3" apply false
     id("io.freefair.lombok") version "9.5.0" apply false
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
