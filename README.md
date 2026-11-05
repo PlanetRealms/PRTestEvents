@@ -1,31 +1,24 @@
 # PRTestEvents
 
-PRTestEvents is a small multi-project Gradle setup for testing and publishing event contracts used by PlanetRealms services.
+Shared typed RPC request contracts for PlanetRealms test probes. The proxy and the
+test orchestrator import **the same request types**; neither side defines local
+wire adapters.
 
-The project contains event definitions for the **backend** and **proxy** sides. These events are intended to be consumed by `TestOrchestration`, which will implement the actual probing flow around them.
+The `proxy` module provides `GetPlayerServerRequest`,
+`GetRegisteredServersRequest`, and `SendPlayerToServerRequest` in
+`com.planetrealms.testevents.proxy.request`. They implement PREvents'
+`RPCRequest<R>`, expose `originInstanceId` and a typed response, and are
+transmitted on the **test** RabbitMQ exchange (separate from production
+`PRCommunication`). The `backend` module is reserved for backend probes.
 
-The general idea is:
-- `TestOrchestration` project posts these test events.
-- The backend and proxy implementations react to those events.
-- The plugins then return responses to the probing logic, so the orchestration layer can verify that the expected behavior happened.
+## Build and publish
 
-## Subprojects
-
-### `backend`
-Contains test event contracts related to the backend side of the system.
-
-### `proxy`
-Contains test event contracts related to the proxy side of the system.
-
-## Build
-
-From the project root, build everything with:
+Publish `PREvents` and `PRProtocol-all` to Maven Local first, then run:
 
 ```bash
 ./gradlew build publishToMavenLocal
 ```
-This will also put it in your local .m2 repository so that other projects can depend on it.
 
-## Notes
-
-This repository is mainly a shared contract module setup rather than a standalone runnable application. The root project exists only to coordinate the two subprojects and shared Gradle configuration.
+PRProxy and PRTestOrchestrator must use the newly published
+`PRTestEvents-proxy:0.1-SNAPSHOT` artifact, not the old `RPCEvent` contracts.
+This is a breaking change; no mixed-version compatibility is provided.
